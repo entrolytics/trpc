@@ -5,6 +5,10 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Removed
+
+- Vitest dev dependency and test tooling configuration.
+
 ## [4.0.2] - 2026-11-28
 
 ### Changed
