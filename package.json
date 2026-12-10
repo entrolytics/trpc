@@ -31,16 +31,16 @@
   "dependencies": {
     "@entrolytics/api-types": "^7.1.0",
     "@entrolytics/shared": "^3.2.2",
-    "@trpc/client": "^11.32.2",
-    "@trpc/server": "^11.32.2",
+    "@trpc/client": "^11.36.9",
+    "@trpc/server": "^11.36.9",
     "superjson": "^2.2.7"
   },
   "devDependencies": {
-    "@types/node": "^26.6.11",
-    "oxfmt": "^0.80.0",
-    "oxlint": "^1.95.0",
-    "tsdown": "^0.23.7",
+    "@types/node": "^26.6.12",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
+    "tsdown": "^0.23.10",
     "typescript": "next"
   },
-  "packageManager": "pnpm@12.24.0"
+  "packageManager": "pnpm@12.29.0"
 }
