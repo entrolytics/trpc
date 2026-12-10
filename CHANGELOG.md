@@ -5,6 +5,8 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [4.0.3] - 2026-12-10
+
 ### Changed
 
 - Dependencies updated to their latest releases; built and released with pnpm 12.29.0.
@@ -53,7 +55,8 @@ All notable changes to this project are documented in this file. The format foll
   report; pixel stats report; slug validation; consolidated REST/tRPC procedures).
 - tRPC 11.31 and superjson updated; toolchain on pnpm 12.23.
 
-[Unreleased]: https://github.com/entrolytics/trpc/compare/v4.0.2...HEAD
+[Unreleased]: https://github.com/entrolytics/trpc/compare/v4.0.3...HEAD
+[4.0.3]: https://github.com/entrolytics/trpc/compare/v4.0.2...v4.0.3
 [4.0.2]: https://github.com/entrolytics/trpc/compare/v4.0.1...v4.0.2
 [4.0.1]: https://github.com/entrolytics/trpc/compare/v4.0.0...v4.0.1
 [4.0.0]: https://github.com/entrolytics/trpc/compare/v3.1.2...v4.0.0
