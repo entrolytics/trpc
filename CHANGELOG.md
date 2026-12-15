@@ -5,6 +5,12 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [4.0.4] - 2026-12-15
+
+### Changed
+
+- `@trpc/client` and `@trpc/server` now require `^11.36.15`, the latest tRPC 11 release.
+
 ## [4.0.3] - 2026-12-10
 
 ### Changed
