@@ -1,5 +1,4 @@
-import { createTRPCProxyClient, httpBatchLink } from "@trpc/client";
-import type { CreateTRPCClient } from "@trpc/client";
+import { createTRPCClient, httpBatchLink, routerType, type TRPCClient } from "@trpc/client";
 import type { AnyRouter } from "@trpc/server";
 import SuperJSON from "superjson";
 
@@ -13,10 +12,7 @@ export interface EntrolyticsTRPCClientConfig {
 /**
  * Create a type-safe tRPC client for Entrolytics API
  *
- * The proper and robust way per tRPC v11 documentation:
- * - Import AnyRouter from @trpc/server for type constraint
- * - Transformer goes inside the httpBatchLink with type assertion for SuperJSON
- * - Consumer provides AppRouter type for full type safety
+ * Supply the server router type. The API and client both use SuperJSON.
  *
  * @example
  * ```typescript
@@ -33,8 +29,8 @@ export interface EntrolyticsTRPCClientConfig {
  */
 export function createClient<TRouter extends AnyRouter>(
   config: EntrolyticsTRPCClientConfig,
-): CreateTRPCClient<TRouter> {
-  const linkOptions = {
+): TRPCClient<TRouter> {
+  const link = httpBatchLink({
     headers: () => ({
       ...(config.bearerToken && { Authorization: `Bearer ${config.bearerToken}` }),
       ...(config.apiKey && { "x-api-key": config.apiKey }),
@@ -42,16 +38,16 @@ export function createClient<TRouter extends AnyRouter>(
     }),
     transformer: SuperJSON,
     url: `${config.apiUrl}/trpc`,
-  } as unknown as Parameters<typeof httpBatchLink<TRouter>>[0];
+  });
 
-  return createTRPCProxyClient<TRouter>({
-    links: [httpBatchLink<TRouter>(linkOptions)],
+  return createTRPCClient({
+    router: routerType<TRouter>(),
+    links: [link],
   });
 }
 
-// Re-export useful types from tRPC
-export type { TRPCClientError } from "@trpc/client";
-export type { CreateTRPCClient } from "@trpc/client";
+// Keep the original public type name for existing consumers.
+export type { TRPCClient, TRPCClient as CreateTRPCClient, TRPCClientError } from "@trpc/client";
 export type { AnyRouter } from "@trpc/server";
 
 // Export Entrolytics-specific types

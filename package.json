@@ -26,6 +26,7 @@
     "lint:check": "oxlint . && oxfmt --check .",
     "lint:fix-unsafe": "oxlint -f stylish --import-plugin --type-aware --type-check --fix --fix-suggestions --fix-dangerously .",
     "format": "oxfmt --write .",
+    "test": "tsdown && node --test test/*.test.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

@@ -5,6 +5,12 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Changed
+
+- `createClient` is built on tRPC's `createTRPCClient` with `routerType`, replacing the deprecated
+  `createTRPCProxyClient`. Its return type is exported as `TRPCClient`; `CreateTRPCClient` remains
+  as an alias, so existing imports keep working.
+
 ## [5.0.0] - 2026-12-15
 
 ### Changed
