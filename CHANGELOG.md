@@ -5,6 +5,18 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [5.0.0] - 2026-12-15
+
+### Changed
+
+- **Breaking.** Router types come from `@entrolytics/api-types` 8.0.0. Through the re-exported
+  `AppRouter`: `reports.retention` returns `returnRate` as `Array<number | null>` (`null` marks a
+  week outside the observed period); organization invitations type `role` as
+  `'admin' | 'member' | 'viewer'` and add the `'sending'` status; `reports.createGoal` takes a goal
+  config discriminated by `type` and returns `type` as a union; billing checkout returns a non-null
+  `url`. `reports.listGoals` accepts an optional `reportId` and funnel steps accept optional `id` and
+  `label`. Nothing changes at run time.
+
 ## [4.0.4] - 2026-12-15
 
 ### Changed
